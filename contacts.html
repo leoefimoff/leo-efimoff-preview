@@ -99,7 +99,10 @@
       </ul>
 
       <form id="contact-form" novalidate
-        action="https://formspree.io/f/mwlozakv" method="POST">
+        action="https://formsubmit.co/ajax/leo@leoefimoff.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from leoefimoff.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
         <div class="field">
           <label for="name" data-i18n="lbl_name">Name</label>
           <input id="name" name="name" type="text" autocomplete="name" maxlength="80" required>
@@ -113,7 +116,6 @@
           <textarea id="message" name="message" rows="4" maxlength="2000" required></textarea>
           <div class="counter" id="message-counter" aria-live="off">0 / 2000</div>
         </div>
-        <input type="hidden" name="_subject" value="New message from leoefimoff.com">
         <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
         <button class="send" type="submit" data-i18n="send">Send</button>
         <div class="form-note" id="form-note" role="status" aria-live="polite"></div>
@@ -187,7 +189,7 @@
   messageEl.addEventListener("input", renderCounter);
   renderCounter();
 
-  // Отправка идёт через FormSubmit (без регистрации): адрес получателя — в action формы.
+  // Отправка идёт через FormSubmit: адрес получателя зашит в action формы.
   document.getElementById("contact-form").addEventListener("submit", async event => {
     event.preventDefault();
     const form=event.currentTarget;
