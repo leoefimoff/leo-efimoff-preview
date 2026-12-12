@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="unsafe-url">
 <title>Contacts | Leo Efimoff</title>
 <meta name="description" content="Contact Leo Efimoff about sculpture, commissions and available works.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -217,6 +218,10 @@
         method:"POST",
         body:new FormData(form),
         headers:{"Accept":"application/json"},
+        // FormSubmit проверяет Referer: без него отвечает success:false,
+        // а браузеры с приватностью (Brave) его по умолчанию вырезают.
+        referrer:location.href,
+        referrerPolicy:"unsafe-url",
         signal:ctrl.signal
       });
       const data=await res.json().catch(()=>({}));
